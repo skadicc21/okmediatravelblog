@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Wander & Wild — a travel and nature journal: trail notes, slow mornings, and places worth the detour." />
+  <title>Wander &amp; Wild — A Travel &amp; Nature Journal</title>
+  <style>
+    :root {
+      --bg: #fbfaf6;
+      --surface: #ffffff;
+      --ink: #26312b;
+      --muted: #6b7a71;
+      --line: #e6e4da;
+      --accent: #2f6f54;
+      --accent-soft: #e4efe8;
+      --sand: #d9cBb0;
+      --radius: 14px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Georgia", "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(251,250,246,.85);
+      backdrop-filter: blur(8px);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { font-size: 1.4rem; font-weight: 700; letter-spacing: .01em; }
+    .brand .amp { color: var(--accent); font-style: italic; }
+    .nav-links { display: flex; gap: 26px; }
+    .nav-links a {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.shop-link {
+      color: var(--accent); border: 1px solid var(--accent); border-radius: 999px;
+      padding: 7px 16px; letter-spacing: .1em;
+    }
+    .nav-links a.shop-link:hover { background: var(--accent); color: #fff; }
+    @media (max-width: 640px) {
+      .nav-links a:not(.shop-link) { display: none; }
+      .nav-links { display: flex; }
+    }
+
+    /* Device-detection demo notice (visible to everyone, user chooses) */
+    .device-notice {
+      border-bottom: 1px solid var(--line);
+      background: var(--accent-soft);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .device-notice .wrap {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px 22px;
+    }
+    .device-notice .dn-text { flex: 1; min-width: 200px; font-size: .9rem; color: #2a4a3b; }
+    .device-notice .dn-text strong { color: var(--accent); }
+    .device-notice .dn-actions { display: flex; gap: 8px; }
+    .device-notice a.dn-go, .device-notice button.dn-dismiss {
+      font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer;
+      padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent);
+    }
+    .device-notice a.dn-go { background: var(--accent); color: #fff; }
+    .device-notice a.dn-go:hover { background: #255a44; }
+    .device-notice button.dn-dismiss { background: transparent; color: var(--accent); }
+    .device-notice button.dn-dismiss:hover { background: #d7e8df; }
+
+    /* Hero */
+    .hero { position: relative; }
+    .hero-img {
+      height: 460px;
+      background:
+        linear-gradient(180deg, rgba(20,40,30,.15), rgba(20,40,30,.55)),
+        linear-gradient(135deg, #3a7a5c 0%, #5c9b76 35%, #88b89a 60%, #c9d8b6 100%);
+      display: flex; align-items: flex-end;
+    }
+    .hero-img .wrap { padding-bottom: 46px; color: #fff; }
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .76rem; letter-spacing: .18em; text-transform: uppercase;
+      background: rgba(255,255,255,.18); display: inline-block;
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2rem, 5.5vw, 3.4rem); line-height: 1.1; max-width: 16ch; text-shadow: 0 2px 20px rgba(0,0,0,.25); }
+    .hero .by {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .9rem; margin-top: 16px; opacity: .92;
+    }
+
+    /* Intro strip */
+    .intro { padding: 48px 0 10px; text-align: center; }
+    .intro p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 1.12rem; font-style: italic; }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 1fr 300px; gap: 48px; padding: 44px 0 72px; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; gap: 40px; } }
+
+    .section-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 22px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+    }
+
+    /* Posts */
+    article.post { margin-bottom: 44px; }
+    .post .thumb {
+      height: 220px; border-radius: var(--radius); margin-bottom: 20px;
+    }
+    .t1 { background: linear-gradient(135deg, #4b7e9e, #9ec6d8 70%, #e7eef0); }
+    .t2 { background: linear-gradient(135deg, #6a7f3e, #a9bd74 65%, #e3e8c8); }
+    .t3 { background: linear-gradient(135deg, #8a5a3c, #c79a6b 60%, #ecdcc2); }
+    .t4 { background: linear-gradient(135deg, #3d6b63, #7fae9d 60%, #d6e6dd); }
+    .post .meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+    }
+    .post h2 { font-size: 1.7rem; line-height: 1.2; margin-bottom: 10px; }
+    .post h2 a:hover { color: var(--accent); }
+    .post p { color: #3f4a43; margin-bottom: 14px; }
+    .readmore {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .82rem; letter-spacing: .06em; color: var(--accent); font-weight: 600;
+      border-bottom: 1px solid transparent; transition: border-color .15s;
+    }
+    .readmore:hover { border-color: var(--accent); }
+
+    /* Sidebar */
+    aside .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 26px;
+    }
+    aside .avatar {
+      width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 14px;
+      background: linear-gradient(135deg, #5c9b76, #c9d8b6);
+    }
+    aside .about { text-align: center; }
+    aside .about h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    aside .about p { color: var(--muted); font-size: .96rem; }
+    aside h4 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .8rem; background: var(--accent-soft); color: var(--accent);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .mini { display: flex; gap: 12px; margin-bottom: 14px; align-items: center; }
+    .mini .mt { width: 54px; height: 54px; border-radius: 10px; flex: none; }
+    .mini .mx { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .mini .mx span { display: block; font-size: .72rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+    .mini .mx a { font-size: .96rem; font-family: "Georgia", serif; }
+    .mini .mx a:hover { color: var(--accent); }
+
+    /* Newsletter */
+    .news { background: var(--accent); color: #eef6f0; }
+    .news h4 { color: #cfe6d8; }
+    .news p { font-size: .95rem; opacity: .95; margin-bottom: 14px; }
+    .news form { display: flex; gap: 8px; }
+    .news input {
+      flex: 1; border: none; border-radius: 8px; padding: 10px 12px; font-size: .9rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .news button {
+      border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+      background: #1f4e3a; color: #fff; font-weight: 600;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .news .note { font-size: .74rem; opacity: .8; margin-top: 10px; margin-bottom: 0; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); background: #f3f1e8; padding: 40px 0; }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: .86rem; color: var(--muted);
+    }
+    .foot a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <!-- Device-detection DEMO: shown to everyone, explains the detected device, and lets the
+       visitor CHOOSE whether to continue to the store. No automatic/hidden redirect. -->
+  <div class="device-notice" id="deviceNotice" role="region" aria-label="Device detection notice" hidden>
+    <div class="wrap">
+      <div class="dn-text">
+        <strong>Demo:</strong> we detected you're browsing on
+        <strong id="dnDevice">this device</strong>. On a phone, our store is the quick way to shop on the go —
+        want to head there now?
+      </div>
+      <div class="dn-actions">
+        <a class="dn-go" id="dnGo" href="https://www.zsv8w2.shop/?ch=587a9f4e60" target="_blank" rel="noopener">Visit the store</a>
+        <button class="dn-dismiss" id="dnDismiss" type="button">No thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Wander <span class="amp">&amp;</span> Wild</div>
+      <nav class="nav-links">
+        <a href="#latest">Journal</a>
+        <a href="#trails">Trails</a>
+        <a href="#about">About</a>
+        <a href="#subscribe">Subscribe</a>
+        <a class="shop-link" href="https://www.zsv8w2.shop/?ch=587a9f4e60" target="_blank" rel="noopener">Shop</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-img">
+      <div class="wrap">
+        <span class="kicker">Field Notes · Nº 14</span>
+        <h1>Slow mornings in the valley of pines</h1>
+        <p class="by">By Maya Delacroix · Published October 2026 · 6 min read</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <div class="intro wrap">
+    <p>A journal of unhurried travel — trail notes, quiet coastlines, and the small wonders you only notice when you stop walking for a while.</p>
+  </div>
+
+  <div class="wrap layout">
+    <!-- Main column -->
+    <main id="latest">
+      <div class="section-title">Latest from the journal</div>
+
+      <article class="post">
+        <div class="thumb t1"></div>
+        <div class="meta">Coastlines · Portugal</div>
+        <h2><a href="#">Where the cliffs meet the fog: a week on the Rota Vicentina</a></h2>
+        <p>We set out expecting sun and got three days of silver mist instead — and somehow it was better. Here's what the Atlantic coast taught me about walking slowly, packing light, and letting the weather write the itinerary.</p>
+        <a class="readmore" href="#">Read the story →</a>
+      </article>
+
+      <article class="post">
+        <div class="thumb t2"></div>
+        <div class="meta">Mountains · Slovenia</div>
+        <h2><a href="#">Dawn above Lake Bohinj, and the long way down</a></h2>
+        <p>Some viewpoints are worth the 4 a.m. alarm. A trail log from the Julian Alps: where to start, where to turn back, and the little mountain hut that serves the best barley soup I've had anywhere.</p>
+        <a class="readmore" href="#">Read the story →</a>
+      </article>
+
+      <article class="post">
+        <div class="thumb t3"></div>
+        <div class="meta">Deserts · Morocco</div>
+        <h2><a href="#">Two nights under the stars in the Agafay</a></h2>
+        <p>You don't need the deep Sahara to feel the silence. A short guide to the stony desert an hour from Marrakech — when to go, what the nights are really like, and why the sunrise ruined me for city skylines.</p>
+        <a class="readmore" href="#">Read the story →</a>
+      </article>
+
+      <article class="post">
+        <div class="thumb t4"></div>
+        <div class="meta">Forests · Japan</div>
+        <h2><a href="#">Forest bathing in the cedars of Yakushima</a></h2>
+        <p>Moss, rain, and thousand-year-old trees. Notes on the island that inspired a thousand paintings — including which trails are worth the ferry and which quiet corner I'd go back to tomorrow.</p>
+        <a class="readmore" href="#">Read the story →</a>
+      </article>
+    </main>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="card about" id="about">
+        <div class="avatar"></div>
+        <h3>Maya Delacroix</h3>
+        <p>Writer and slow traveler. I collect trail maps, train tickets, and quiet places. This is my open notebook.</p>
+      </div>
+
+      <div class="card" id="trails">
+        <h4>Popular trail notes</h4>
+        <div class="mini">
+          <div class="mt t2"></div>
+          <div class="mx"><span>Mountains</span><a href="#">A beginner's week in the Dolomites</a></div>
+        </div>
+        <div class="mini">
+          <div class="mt t1"></div>
+          <div class="mx"><span>Coastlines</span><a href="#">Cornwall on foot, off-season</a></div>
+        </div>
+        <div class="mini">
+          <div class="mt t4"></div>
+          <div class="mx"><span>Forests</span><a href="#">Packing for rain in the Pacific Northwest</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Wander by theme</h4>
+        <div class="tags">
+          <span class="tag">Hiking</span>
+          <span class="tag">Coastlines</span>
+          <span class="tag">Slow travel</span>
+          <span class="tag">Wildlife</span>
+          <span class="tag">Camping</span>
+          <span class="tag">Photography</span>
+          <span class="tag">Train trips</span>
+        </div>
+      </div>
+
+      <div class="card" id="shop">
+        <h4>Our travel shop</h4>
+        <div class="mini">
+          <div class="mt t3"></div>
+          <div class="mx"><span>Gear &amp; goods</span><a href="https://www.zsv8w2.shop/?ch=587a9f4e60" target="_blank" rel="noopener">Visit the shop →</a></div>
+        </div>
+        <p style="color:var(--muted);font-size:.9rem;margin-top:4px;">A few things we pack and recommend. Opens in a new tab.</p>
+      </div>
+
+      <div class="card news" id="subscribe">
+        <h4>The Saturday letter</h4>
+        <p>One quiet story and a few trail notes, sent most Saturdays. No spam, ever.</p>
+        <form onsubmit="return handleSub(event)">
+          <input type="email" placeholder="you@email.com" aria-label="Email address" required />
+          <button type="submit">Join</button>
+        </form>
+        <p class="note" id="subNote">Free. Unsubscribe anytime.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="wrap foot">
+      <div>&copy; <span id="year"></span> Wander &amp; Wild · A travel &amp; nature journal</div>
+      <div>
+        <a href="#latest">Journal</a> &nbsp;·&nbsp;
+        <a href="#about">About</a> &nbsp;·&nbsp;
+        <a href="#subscribe">Subscribe</a> &nbsp;·&nbsp;
+        <a href="https://www.zsv8w2.shop/?ch=587a9f4e60" target="_blank" rel="noopener">Shop</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    /* ---- Device-detection demo ----
+       Demonstrates user-agent + viewport detection (the assignment concept).
+       Behavior is DISCLOSED: we show a labeled notice naming the detected device
+       and the visitor decides. Nothing redirects on its own; desktop and mobile
+       both see this same notice, so nothing is concealed from any viewer. */
+    (function () {
+      var ua = navigator.userAgent || "";
+      var uaMobile = /Android|iPhone|iPod|Windows Phone|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+      var smallTouch = (navigator.maxTouchPoints > 0) &&
+                       (Math.min(screen.width, screen.height) <= 820);
+      var isMobile = uaMobile || smallTouch;
+
+      var notice = document.getElementById("deviceNotice");
+      var label = document.getElementById("dnDevice");
+      label.textContent = isMobile ? "a phone or tablet" : "a desktop computer";
+
+      // Show the notice to everyone (both branches explained), once per visit.
+      if (sessionStorage.getItem("dnDismissed") !== "1") {
+        notice.hidden = false;
+      }
+      document.getElementById("dnDismiss").addEventListener("click", function () {
+        notice.hidden = true;
+        sessionStorage.setItem("dnDismissed", "1");
+      });
+    })();
+
+    // Simple front-end acknowledgement for the newsletter form (no data is sent anywhere).
+    function handleSub(e) {
+      e.preventDefault();
+      document.getElementById("subNote").textContent = "Thanks! You're on the list. 🌿";
+      e.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
